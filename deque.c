@@ -1,10 +1,6 @@
-#include <stdlib.h>
+#include "deque.h"
+#include <stdio.h>
 
-struct Node{
-    int data;
-    struct Node* next;
-    struct Node* prev;
-};
 
 struct Node* head;
 struct Node* tail;
@@ -40,6 +36,7 @@ void push_back(int x){
     tail->next = newNode;
     tail = newNode;
 }
+
 void pop_front(){
     if(head == NULL){
         return;
@@ -83,4 +80,11 @@ void Print(){
         temp = temp->next;
     }
     printf("\n");
+}
+
+int front_int(){
+    if (head == NULL){
+        return 0;
+    }
+    return head->data;
 }

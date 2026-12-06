@@ -1,26 +1,67 @@
-void bubble_sort(deque a[], int n){
-        int i = 0;
-        bool t;
-        while(t){
-                t = false;
-                for(int j = 0; j < n-i-2; i++){
-                        if(a[i] > a[i+1]){
-                                swap(&a[i], &(a[i+1]);
-                                t = true;
-                        }
+#include "deque.h"
 
+int second_el(void){
+    int first = front_int();
+    pop_front();
+    int second = front_int();
+    push_front(first);
+    return second;
+}
+
+void swap(void){
+    int first = front_int();
+    pop_front();
+    int second = front_int();
+    pop_front();
+    push_front(first);
+    push_front(second);
+}
+
+void bubble_sort(int n){
+    if (n <= 1){
+        return;
+    }
+
+    int i = 1;
+
+    while(i){
+        i = 0;
+        int mark_pose = 0;
+
+        while(1){
+            int a = front_int();
+            int b = second_el();
+
+            if (a > b) {
+                swap();
+                i = 1;
+
+                if(mark_pose == 0){
+                    mark_pose = 1;
+                } 
+                else if(mark_pose == 1){
+                    mark_pose = 0;
                 }
-                i++;
+            }
+
+            int top = front_int();
+            pop_front();
+            push_back(top);
+
+            if (mark_pose > 0){
+                mark_pose--;
+            } 
+            else{
+                mark_pose = n - 1;
+            }
+
+            if (mark_pose == 1){
+                break;
+            }
         }
-}
-void swap(int *a, int *b){
-        int tec = *a;
-        *a = *b;
-        *b = *tec;
-}
-void Heapsort(deque a[], int n){
 
-}
-void Heaptree(deque a[], int n, int i){
-
+        int last_top = front_int();
+        pop_front();
+        push_back(last_top);
+    }
 }
