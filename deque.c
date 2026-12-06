@@ -1,23 +1,86 @@
-typedef struct tag_obj{
-        int data;
-        struct tag_obj* next;
-} obj;
+#include <stdlib.h>
 
-// obj* top = NULL;
-obj* push(obj* top, int data){
-    obj* ptr = malloc(sizeof(obj));
-    ptr->data = data;
-    ptr->next = top;
-    return ptr;
+struct Node{
+    int data;
+    struct Node* next;
+    struct Node* prev;
+};
+
+struct Node* head;
+struct Node* tail;
+
+struct Node* GiveNewNode(int x){
+    struct Node* newNode = malloc(sizeof(struct Node));
+    newNode->data = x;
+    newNode->prev = NULL;
+    newNode->next = NULL;
+    return newNode;
 }
 
-obj* pop(obj* top){
-    if(top == NULL){
-        return top;
+void push_front(int x){
+    struct Node* newNode = GiveNewNode(x);
+    if (head == NULL){
+        head = newNode;
+        tail = newNode;
+        return;
     }
-    obj* ptr_next = top->next;
-    top = top->next;
-    free(top);
-    
-    return ptr_next;
+    head->prev = newNode;
+    newNode->next = head;
+    head = newNode;
+}
+
+void push_back(int x){
+    struct Node* newNode = GiveNewNode(x);
+    if(head == NULL){
+        head = newNode;
+        tail = newNode;
+        return;
+    }
+    newNode->prev = tail;
+    tail->next = newNode;
+    tail = newNode;
+}
+void pop_front(){
+    if(head == NULL){
+        return;
+    }
+    struct Node* temp = head;
+    head = head->next;
+    if(head != NULL){
+        head->prev = NULL;
+    }
+    else{
+        tail = NULL;
+    }
+    free(temp);
+}
+
+void pop_back(){
+    if(tail == NULL){
+        return;
+    }
+    struct Node* temp = tail;
+    tail = tail->prev;
+    if(tail != NULL){
+        tail->next = NULL;
+    }
+    else{
+        head = NULL;
+    }
+    free(temp);
+}
+
+void FreeDeque(){
+    while(head != NULL){
+        pop_front();
+    }
+}
+
+void Print(){
+    struct Node* temp = head;
+    while(temp != NULL){
+        printf("%d ", temp->data);
+        temp = temp->next;
+    }
+    printf("\n");
 }
