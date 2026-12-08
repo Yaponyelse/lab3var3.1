@@ -65,3 +65,12 @@ void bubble_sort(int n){
         push_back(last_top);
     }
 }
+
+void qswap(int a, int b){
+    
+}
+    
+
+void Heapyfy(){
+
+}

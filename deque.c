@@ -88,3 +88,59 @@ int front_int(){
     }
     return head->data;
 }
+int back_int(){
+    if (tail == NULL){
+        return 0;
+    }
+    return tail->data;
+}
+
+void SwapNodes(struct Node *a, struct Node *b) {
+    struct Node **apn;
+    struct Node **anp;
+    struct Node **bpn;
+    struct Node **bnp;
+    struct Node *ptmp;
+
+    if(head == a){
+        apn = &head;
+    }
+    else{
+        apn = &a->prev->next;
+    }
+
+    if(head == b){
+        bpn = &head;
+    }
+    else{
+        bpn = &b->prev->next;
+    }
+
+    if(tail == a){
+        anp = &tail;
+    }
+    else{
+        anp = &a->next->prev;
+    }
+
+    if(tail == b){
+        bnp = &tail;
+    }
+    else{
+        bnp = &b->next->prev;
+    }
+
+    *apn = b;
+    *bpn = a;
+
+    *anp = b;
+    *bnp = a;
+
+    ptmp = a->prev;
+    a->prev = b->prev;
+    b->prev = ptmp;
+
+    ptmp = a->next;
+    a->next = b->next;
+    b->next = ptmp;
+}
