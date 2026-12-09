@@ -144,3 +144,16 @@ void SwapNodes(struct Node *a, struct Node *b) {
     a->next = b->next;
     b->next = ptmp;
 }
+
+struct Node* GetNode(struct Node *head, int index){
+    struct Node *temp = head;
+
+    for(int i = 0; i < index; i++){
+        if(temp == NULL){
+            return NULL;
+        }
+
+        temp = temp->next;
+    }
+    return temp;
+}
