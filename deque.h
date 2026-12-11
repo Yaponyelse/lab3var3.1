@@ -13,3 +13,6 @@ void pop_back();
 void FreeDeque();
 void Print();
 int front_int();
+int back_int();
+void SwapNodes(struct Node *a, struct Node *b);
+struct Node** GetHeadAdress();

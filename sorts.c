@@ -1,76 +1,80 @@
 #include "deque.h"
 
-int second_el(void){
-    int first = front_int();
-    pop_front();
-    int second = front_int();
-    push_front(first);
-    return second;
+struct Node* GetNode(struct Node *head, int index) {
+    struct Node *temp = head;
+
+    for (int i = 0; i < index; i++) {
+        if (temp == NULL) {
+            return NULL;
+        }
+
+        temp = temp->next;
+    }
+
+    return temp;
 }
 
-void swap(void){
-    int first = front_int();
-    pop_front();
-    int second = front_int();
-    pop_front();
-    push_front(first);
-    push_front(second);
+void bubble_sort(struct Node **h, int n) {
+    for (int i = 0; i < n - 1; i++) {
+        struct Node *tec = *h;
+
+        for (int j = 0; j < n - i - 1; j++) {
+            struct Node *next = tec->next;
+
+            if (tec->data > next->data) {
+                SwapNodes(tec, next);
+            }
+
+            tec = tec->next;
+        }
+    }
 }
 
-void bubble_sort(int n){
-    if (n <= 1){
+void Heapify(struct Node **h, int n, int i) {
+    int largest = i;
+    int left = 2 * i + 1;
+    int right = 2 * i + 2;
+
+    struct Node *root = GetNode(*h, i);
+    struct Node *l = GetNode(*h, left);
+    struct Node *r = GetNode(*h, right);
+
+    if (left < n && l->data > root->data) {
+        largest = left;
+    }
+
+    if (right < n) {
+        struct Node *largest_node = GetNode(*h, largest);
+
+        if (r->data > largest_node->data) {
+            largest = right;
+        }
+    }
+
+    if (largest != i) {
+        struct Node *largest_node = GetNode(*h, largest);
+
+        SwapNodes(root, largest_node);
+
+        Heapify(h, n, largest);
+    }
+}
+
+void HeapSort(struct Node **h, int n) {
+    if (n <= 1) {
         return;
     }
 
-    int i = 1;
-
-    while(i){
-        i = 0;
-        int mark_pose = 0;
-
-        while(1){
-            int a = front_int();
-            int b = second_el();
-
-            if (a > b) {
-                swap();
-                i = 1;
-
-                if(mark_pose == 0){
-                    mark_pose = 1;
-                } 
-                else if(mark_pose == 1){
-                    mark_pose = 0;
-                }
-            }
-
-            int top = front_int();
-            pop_front();
-            push_back(top);
-
-            if (mark_pose > 0){
-                mark_pose--;
-            } 
-            else{
-                mark_pose = n - 1;
-            }
-
-            if (mark_pose == 1){
-                break;
-            }
-        }
-
-        int last_top = front_int();
-        pop_front();
-        push_back(last_top);
+    for (int i = n / 2 - 1; i >= 0; i--) {
+        Heapify(h, n, i);
     }
-}
 
-void qswap(int a, int b){
-    
-}
-    
+    for (int i = n - 1; i > 0; i--) {
+        struct Node *root = GetNode(*h, 0);
+        struct Node *last = GetNode(*h, i);
 
-void Heapyfy(){
+        SwapNodes(root, last);
 
+        Heapify(h, i, 0);
+    }
 }

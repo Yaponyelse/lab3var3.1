@@ -95,6 +95,10 @@ int back_int(){
     return tail->data;
 }
 
+struct Node** GetHeadAddress(void) {
+    return &head;
+}
+
 void SwapNodes(struct Node *a, struct Node *b) {
     struct Node **apn;
     struct Node **anp;
@@ -143,17 +147,4 @@ void SwapNodes(struct Node *a, struct Node *b) {
     ptmp = a->next;
     a->next = b->next;
     b->next = ptmp;
-}
-
-struct Node* GetNode(struct Node *head, int index){
-    struct Node *temp = head;
-
-    for(int i = 0; i < index; i++){
-        if(temp == NULL){
-            return NULL;
-        }
-
-        temp = temp->next;
-    }
-    return temp;
 }
