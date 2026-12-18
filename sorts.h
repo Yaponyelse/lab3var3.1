@@ -1,6 +1,6 @@
 #include "deque.h"
 
 struct Node* GetNode(struct Node *head, int index);
-void Heapify(struct Node **h, int n, int i);
-void HeapSort(struct Node **h, int n);
-void bubble_sort(struct Node **h, int n);
+void Heapify(Deque *d, int n, int i);
+void HeapSort(Deque *d, int n);
+void bubble_sort(Deque *d, int n);
