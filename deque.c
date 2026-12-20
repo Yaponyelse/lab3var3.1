@@ -55,12 +55,13 @@ void push_back(int x){
     tail = newNode;
 }
 
-void pop_front(){
+int pop_front(){
     if(head == NULL){
-        return;
+        return 0;
     }
 
-    struct Node* temp = head;
+    struct Node* temp = head; 
+    int value = temp->data;
     head = head->next;
 
     if(head != NULL){
@@ -71,14 +72,16 @@ void pop_front(){
     }
 
     free(temp);
+    return value;
 }
 
-void pop_back(){
+int pop_back(){
     if(tail == NULL){
-        return;
+        return 0;
     }
 
     struct Node* temp = tail;
+    int value = temp->data;
     tail = tail->prev;
 
     if(tail != NULL){
@@ -89,6 +92,7 @@ void pop_back(){
     }
 
     free(temp);
+    return value;
 }
 
 void FreeDeque(){
@@ -122,169 +126,4 @@ int back_int(){
     }
 
     return tail->data;
-}
-
-struct Node** GetHeadAddress(){
-    return &head;
-}
-void deque_init(Deque *d){
-    d->head = NULL;
-    d->tail = NULL;
-}
-
-int deque_is_empty(Deque *d){
-    return d->head == NULL;
-}
-
-void deque_destroy(Deque *d){
-    while(!deque_is_empty(d)){
-        struct Node* temp = deque_pop_front(d);
-        free(temp);
-    }
-}
-struct Node* deque_pop_front(Deque *d){
-    if(d->head == NULL){
-        return NULL;
-    }
-
-    struct Node* temp = d->head;
-
-    d->head = temp->next;
-
-    if(d->head != NULL){
-        d->head->prev = NULL;
-    }
-    else{
-        d->tail = NULL;
-    }
-
-    temp->next = NULL;
-    temp->prev = NULL;
-
-    return temp;
-}
-
-struct Node* deque_pop_back(Deque *d){
-    if(d->tail == NULL){
-        return NULL;
-    }
-
-    struct Node* temp = d->tail;
-
-    d->tail = temp->prev;
-
-    if(d->tail != NULL){
-        d->tail->next = NULL;
-    }
-    else{
-        d->head = NULL;
-    }
-
-    temp->next = NULL;
-    temp->prev = NULL;
-
-    return temp;
-}
-
-void deque_push_front(Deque *d, struct Node *node){
-    if(node == NULL){
-        return;
-    }
-
-    node->prev = NULL;
-    node->next = d->head;
-
-    if(d->head != NULL){
-        d->head->prev = node;
-    }
-    else{
-        d->tail = node;
-    }
-
-    d->head = node;
-}
-
-void deque_push_back(Deque *d, struct Node *node){
-    if(node == NULL){
-        return;
-    }
-
-    node->next = NULL;
-    node->prev = d->tail;
-
-    if(d->tail != NULL){
-        d->tail->next = node;
-    }
-    else{
-        d->head = node;
-    }
-
-    d->tail = node;
-}
-void deque_swap_at(Deque *d, int pos1, int pos2){
-    Deque tmp;
-
-    int idx = 0;
-
-    struct Node *node1 = NULL;
-    struct Node *node2 = NULL;
-    struct Node *cur = NULL;
-
-    if(pos1 == pos2){
-        return;
-    }
-
-    if(pos1 > pos2){
-        int t = pos1;
-        pos1 = pos2;
-        pos2 = t;
-    }
-
-    deque_init(&tmp);
-
-    while(!deque_is_empty(d)){
-        cur = deque_pop_front(d);
-
-        if(idx == pos1){
-            node1 = cur;
-        }
-        else if(idx == pos2){
-            node2 = cur;
-        }
-        else{
-            deque_push_back(&tmp, cur);
-        }
-
-        idx++;
-    }
-
-    idx = 0;
-
-    while(!deque_is_empty(&tmp) || idx <= pos2){
-        if(idx == pos1){
-            deque_push_back(d, node2);
-        }
-        else if(idx == pos2){
-            deque_push_back(d, node1);
-        }
-        else{
-            cur = deque_pop_front(&tmp);
-            deque_push_back(d, cur);
-        }
-
-        idx++;
-    }
-
-    deque_destroy(&tmp);
-}
-int deque_size(Deque *d){
-    int count = 0;
-    struct Node *temp = d->head;
-
-    while(temp != NULL){
-        count++;
-        temp = temp->next;
-    }
-
-    return count;
 }
