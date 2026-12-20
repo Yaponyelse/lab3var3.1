@@ -2,9 +2,6 @@
 #include <stdio.h>
 #include <stdlib.h>
 
-struct Node* head;
-struct Node* tail;
-
 struct Node* GiveNewNode(int x){
     struct Node* newNode = malloc(sizeof(struct Node));
 
@@ -19,90 +16,94 @@ struct Node* GiveNewNode(int x){
     return newNode;
 }
 
-void push_front(int x){
+void push_front(Deque *d, int x){
     struct Node* newNode = GiveNewNode(x);
 
     if(newNode == NULL){
         return;
     }
 
-    if(head == NULL){
-        head = newNode;
-        tail = newNode;
+    if(d->head == NULL){
+        d->head = newNode;
+        d->tail = newNode;
         return;
     }
 
-    head->prev = newNode;
-    newNode->next = head;
-    head = newNode;
+    d->head->prev = newNode;
+    newNode->next = d->head;
+    d->head = newNode;
 }
 
-void push_back(int x){
+void push_back(Deque *d, int x){
     struct Node* newNode = GiveNewNode(x);
 
     if(newNode == NULL){
         return;
     }
 
-    if(head == NULL){
-        head = newNode;
-        tail = newNode;
+    if(d->head == NULL){
+        d->head = newNode;
+        d->tail = newNode;
         return;
     }
 
-    newNode->prev = tail;
-    tail->next = newNode;
-    tail = newNode;
+    newNode->prev = d->tail;
+    d->tail->next = newNode;
+    d->tail = newNode;
 }
 
-int pop_front(){
-    if(head == NULL){
+int pop_front(Deque *d){
+    if(d->head == NULL){
         return 0;
     }
 
-    struct Node* temp = head; 
+    struct Node* temp = d->head;
     int value = temp->data;
-    head = head->next;
+    d->head = d->head->next;
 
-    if(head != NULL){
-        head->prev = NULL;
+    if(d->head != NULL){
+        d->head->prev = NULL;
     }
     else{
-        tail = NULL;
+        d->tail = NULL;
     }
 
     free(temp);
     return value;
 }
 
-int pop_back(){
-    if(tail == NULL){
+int pop_back(Deque *d){
+    if(d->tail == NULL){
         return 0;
     }
 
-    struct Node* temp = tail;
+    struct Node* temp = d->tail;
     int value = temp->data;
-    tail = tail->prev;
+    d->tail = d->tail->prev;
 
-    if(tail != NULL){
-        tail->next = NULL;
+    if(d->tail != NULL){
+        d->tail->next = NULL;
     }
     else{
-        head = NULL;
+        d->head = NULL;
     }
 
     free(temp);
     return value;
 }
 
-void FreeDeque(){
-    while(head != NULL){
-        pop_front();
+int is_empty(Deque *d){
+    return d->head == NULL;
+}
+
+void clear(Deque *d){
+    while(d->head != NULL){
+        pop_front(d);
     }
 }
 
-void Print(){
-    struct Node* temp = head;
+void Print(Deque *d){
+    struct Node* temp = d->head;
 
     while(temp != NULL){
         printf("%d ", temp->data);
@@ -112,18 +113,18 @@ void Print(){
     printf("\n");
 }
 
-int front_int(){
-    if(head == NULL){
+int front_int(Deque *d){
+    if(d->head == NULL){
         return 0;
     }
 
-    return head->data;
+    return d->head->data;
 }
 
-int back_int(){
-    if(tail == NULL){
+int back_int(Deque *d){
+    if(d->tail == NULL){
         return 0;
     }
 
-    return tail->data;
+    return d->tail->data;
 }

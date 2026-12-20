@@ -1,51 +1,126 @@
+#include "benchmark.h"
 #include <stdio.h>
+#include <string.h>
 #include "deque.h"
 #include "sorts.h"
+#include "files.h"
 
-void PrintDeque(Deque *d){
-    struct Node *temp = d->head;
+int sort_numbers(FILE *input, char *name, int line){
+    Deque original = {0};
+    Deque bubble = {0};
+    Deque heap = {0};
 
-    while(temp != NULL){
-        printf("%d ", temp->data);
-        temp = temp->next;
+    int ok = read_numbers(input, &original, line);
+
+    if(input != stdin && fclose(input) != 0){
+        ok = 0;
     }
 
-    printf("\n");
+    if(!ok || is_empty(&original)){
+        fprintf(stderr, "Ошибка: нужен непустой ряд целых чисел.\n");
+        clear(&original);
+        return 0;
+    }
+
+    FILE *file = fopen(name, "w");
+
+    if(file == NULL){
+        perror(name);
+        clear(&original);
+        return 0;
+    }
+
+    copy(&original, &bubble);
+    copy(&original, &heap);
+
+    bubble_sort(&bubble);
+    HeapSort(&heap);
+
+    printf("\nИсходный ряд:\n");
+    print_numbers(stdout, &original);
+
+    printf("\nПузырьковая сортировка:\n");
+    print_numbers(stdout, &bubble);
+
+    printf("\nПирамидальная сортировка:\n");
+    print_numbers(stdout, &heap);
+
+    fprintf(file, "Исходный ряд:\n");
+    print_numbers(file, &original);
+
+    fprintf(file, "\nПузырьковая сортировка:\n");
+    print_numbers(file, &bubble);
+
+    fprintf(file, "\nПирамидальная сортировка:\n");
+    print_numbers(file, &heap);
+
+    ok = !ferror(file);
+
+    if(fclose(file) != 0){
+        ok = 0;
+    }
+
+    clear(&original);
+    clear(&bubble);
+    clear(&heap);
+
+    if(!ok){
+        fprintf(stderr, "Ошибка записи в файл %s.\n", name);
+        return 0;
+    }
+
+    printf("\nРезультаты записаны в %s.\n", name);
+
+    return 1;
 }
 
-int main(){
-    Deque d;
+int main(int argc, char *argv[]){
+    if(argc == 2 && strcmp(argv[1], "--test") == 0){
+    if(!benchmark("times.csv")){
+            fprintf(stderr, "Ошибка выполнения бенчмарка.\n");
+            return 1;
+        }
 
-    deque_init(&d);
+        printf("Результаты записаны в times.csv\n");
+        return 0;
+    }
+    if(argc == 3 && strcmp(argv[1], "--file") == 0){
+        if(!show_file(argv[2])){
+            fprintf(stderr, "Не удалось прочитать файл.\n");
+            return 1;
+        }
 
-    deque_push_back(&d, GiveNewNode(5));
-    deque_push_back(&d, GiveNewNode(2));
-    deque_push_back(&d, GiveNewNode(8));
+        return 0;
+    }
 
-    // Сохраняем адреса узлов до сортировки
-    struct Node *first = d.head;
-    struct Node *second = d.head->next;
-    struct Node *third = d.tail;
+    char *input_name = NULL;
+    char *output_name = "result.txt";
 
-    printf("Before sorting: ");
-    PrintDeque(&d);
+    for(int i = 1; i < argc; i++){
+        if(strcmp(argv[i], "--input") == 0 && i + 1 < argc && input_name == NULL){
+            input_name = argv[++i];
+        }
+        else if(strcmp(argv[i], "--out") == 0 && i + 1 < argc){
+            output_name = argv[++i];
+        }
+        else{
+            return 1;
+        }
+    }
 
-    printf("\nAddresses before sorting:\n");
-    printf("First:  %p\n", (void*)first);
-    printf("Second: %p\n", (void*)second);
-    printf("Third:  %p\n", (void*)third);
+    FILE *input = stdin;
 
-    HeapSort(&d, 3);
+    if(input_name != NULL){
+        input = fopen(input_name, "r");
 
-    printf("\nAfter sorting: ");
-    PrintDeque(&d);
+        if(input == NULL){
+            perror(input_name);
+            return 1;
+        }
+    }
+    else{
+        printf("Введите целые числа через пробел:\n");
+    }
 
-    printf("\nAddresses after sorting:\n");
-    printf("First:  %p\n", (void*)d.head);
-    printf("Second: %p\n", (void*)d.head->next);
-    printf("Third:  %p\n", (void*)d.tail);
-
-    deque_destroy(&d);
-
-    return 0;
+    return !sort_numbers(input, output_name, input_name == NULL);
 }
