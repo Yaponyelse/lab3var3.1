@@ -15,4 +15,3 @@ int pop_front(Deque *d);
 int pop_back(Deque *d);
 int is_empty(Deque *d);
 void clear(Deque *d);
-void Print(Deque *d);

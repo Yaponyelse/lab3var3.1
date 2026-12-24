@@ -101,14 +101,3 @@ void clear(Deque *d){
         pop_front(d);
     }
 }
-
-void Print(Deque *d){
-    struct Node* temp = d->head;
-
-    while(temp != NULL){
-        printf("%d ", temp->data);
-        temp = temp->next;
-    }
-
-    printf("\n");
-}
