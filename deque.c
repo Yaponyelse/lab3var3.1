@@ -112,19 +112,3 @@ void Print(Deque *d){
 
     printf("\n");
 }
-
-int front_int(Deque *d){
-    if(d->head == NULL){
-        return 0;
-    }
-
-    return d->head->data;
-}
-
-int back_int(Deque *d){
-    if(d->tail == NULL){
-        return 0;
-    }
-
-    return d->tail->data;
-}

@@ -7,7 +7,7 @@
 
 #define REPEATS 10
 
-static const char *names[] = {
+char *names[] = {
     "100", "300", "500", "1000",
     "1500", "1800", "2400", "3000", NULL
 };
@@ -84,8 +84,8 @@ int benchmark(char *name){
 
             second += (double)(end - start) / CLOCKS_PER_SEC;
 
-            FreeDeque(&a);
-            FreeDeque(&b);
+            clear(&a);
+            clear(&b);
         }
 
         first /= REPEATS;
