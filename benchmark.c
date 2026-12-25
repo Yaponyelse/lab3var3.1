@@ -5,17 +5,20 @@
 #include <stdio.h>
 #include <time.h>
 
-#define REPEATS 10
+#define REPEATS 1
 
 char *names[] = {
-    "100", "300", "500", "1000",
-    "1500", "1800", "2400", "3000", NULL
+    "100", "500", "1000", "2000",
+    "5000", "10000", "15000", "20000",
+    "30000", "50000", "75000", "100000",
+    NULL
 };
 
 int benchmark(char *name){
     FILE *result = fopen(name, "w");
 
     if(result == NULL){
+        perror(name);
         return 0;
     }
 
@@ -28,6 +31,7 @@ int benchmark(char *name){
         FILE *file = fopen(input, "r");
 
         if(file == NULL){
+            perror(input);
             fclose(result);
             return 0;
         }
@@ -41,6 +45,7 @@ int benchmark(char *name){
         }
 
         if(!ok || is_empty(&original)){
+            fprintf(stderr, "Ошибка чтения файла или пустой файл: %s\n", input);
             clear(&original);
             fclose(result);
             return 0;
@@ -61,6 +66,7 @@ int benchmark(char *name){
             clock_t end = clock();
 
             if(start == (clock_t)-1 || end == (clock_t)-1){
+                fprintf(stderr, "Ошибка измерения времени.\n");
                 clear(&a);
                 clear(&b);
                 clear(&original);
@@ -75,6 +81,7 @@ int benchmark(char *name){
             end = clock();
 
             if(start == (clock_t)-1 || end == (clock_t)-1){
+                fprintf(stderr, "Ошибка измерения времени.\n");
                 clear(&a);
                 clear(&b);
                 clear(&original);

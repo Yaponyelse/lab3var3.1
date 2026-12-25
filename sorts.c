@@ -11,10 +11,8 @@ int leveling(Deque *d1, Deque *d2, Deque *d3){
 
     if(!is_empty(d1)){
         int left = pop_front(d1);
-
         if(!is_empty(d1)){
             int right = pop_front(d1);
-
             if(right > left){
                 if(right > parent){
                     int temp = parent;

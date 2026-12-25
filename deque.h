@@ -1,3 +1,5 @@
+#ifndef DEQUE_H
+#define DEQUE_H
 #include <stdlib.h>
 struct Node{
     int data;
@@ -15,3 +17,5 @@ int pop_front(Deque *d);
 int pop_back(Deque *d);
 int is_empty(Deque *d);
 void clear(Deque *d);
+
+#endif
