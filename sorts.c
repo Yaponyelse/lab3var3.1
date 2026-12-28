@@ -52,9 +52,9 @@ int make_heap(Deque *d1, Deque *d2, Deque *d3){
         return 0;
     }
 
-    int flag = 1;
+    int flag;
 
-    while(flag){
+    do{
         flag = 0;
 
         push_back(d2, pop_front(d1));
@@ -68,7 +68,8 @@ int make_heap(Deque *d1, Deque *d2, Deque *d3){
         while(!is_empty(d3)){
             push_back(d1, pop_front(d3));
         }
-    }
+
+    }while(flag);
 
     return 1;
 }

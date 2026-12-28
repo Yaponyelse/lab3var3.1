@@ -5,12 +5,11 @@
 #include <stdio.h>
 #include <time.h>
 
-#define REPEATS 1
+#define REPEATS 10
 
-char *names[] = {
-    "100", "500", "1000", "2000",
-    "5000", "10000", "15000", "20000",
-    "30000", "50000", "75000", "100000",
+static const char *names[] = {
+    "100", "300", "500", "1000",
+    "1500", "1800", "2400", "3000",
     NULL
 };
 
@@ -45,14 +44,14 @@ int benchmark(char *name){
         }
 
         if(!ok || is_empty(&original)){
-            fprintf(stderr, "Ошибка чтения файла или пустой файл: %s\n", input);
+            fprintf(stderr, "Ошибка чтения файла: %s\n", input);
             clear(&original);
             fclose(result);
             return 0;
         }
 
-        double first = 0;
-        double second = 0;
+        double bubble_time = 0;
+        double heap_time = 0;
 
         for(int run = 0; run < REPEATS; run++){
             Deque a = {0};
@@ -62,11 +61,20 @@ int benchmark(char *name){
             copy(&original, &b);
 
             clock_t start = clock();
+
+            if(start == (clock_t)-1){
+                clear(&a);
+                clear(&b);
+                clear(&original);
+                fclose(result);
+                return 0;
+            }
+
             bubble_sort(&a);
+
             clock_t end = clock();
 
-            if(start == (clock_t)-1 || end == (clock_t)-1){
-                fprintf(stderr, "Ошибка измерения времени.\n");
+            if(end == (clock_t)-1){
                 clear(&a);
                 clear(&b);
                 clear(&original);
@@ -74,14 +82,11 @@ int benchmark(char *name){
                 return 0;
             }
 
-            first += (double)(end - start) / CLOCKS_PER_SEC;
+            bubble_time += (double)(end - start) / CLOCKS_PER_SEC;
 
             start = clock();
-            HeapSort(&b);
-            end = clock();
 
-            if(start == (clock_t)-1 || end == (clock_t)-1){
-                fprintf(stderr, "Ошибка измерения времени.\n");
+            if(start == (clock_t)-1){
                 clear(&a);
                 clear(&b);
                 clear(&original);
@@ -89,17 +94,29 @@ int benchmark(char *name){
                 return 0;
             }
 
-            second += (double)(end - start) / CLOCKS_PER_SEC;
+            HeapSort(&b);
+
+            end = clock();
+
+            if(end == (clock_t)-1){
+                clear(&a);
+                clear(&b);
+                clear(&original);
+                fclose(result);
+                return 0;
+            }
+
+            heap_time += (double)(end - start) / CLOCKS_PER_SEC;
 
             clear(&a);
             clear(&b);
         }
 
-        first /= REPEATS;
-        second /= REPEATS;
+        bubble_time /= REPEATS;
+        heap_time /= REPEATS;
 
         fprintf(result, "%s;%.9f;%.9f\n",
-                names[i], first, second);
+                names[i], bubble_time, heap_time);
 
         clear(&original);
     }
